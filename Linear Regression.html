@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Linear Regression? S</title>
+<meta name="description" content="Learn what linear regression is, how it works, and how to build a model step by step. Get clear examples, Python code, and tips to avoid common mistakes.">
+<link rel="canonical" href="https://yourdomain.com/linear-regression-guide">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is Linear Regression? Simple Guide With Examples">
+<meta property="og:description" content="A practical, beginner-friendly guide to linear regression: math, assumptions, Python code, metrics, and mistakes to avoid.">
+<meta property="og:url" content="https://yourdomain.com/linear-regression-guide">
+<meta property="og:image" content="https://yourdomain.com/images/linear-regression-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What Is Linear Regression? Simple Guide With Examples","author":{"@type":"Person","name":"YOUR NAME"},"datePublished":"2026-12-02","image":"https://yourdomain.com/images/linear-regression-cover.jpg","mainEntityOfPage":"https://yourdomain.com/linear-regression-guide"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is linear regression used for?","acceptedAnswer":{"@type":"Answer","text":"It predicts numbers and explains relationships, for example in sales forecasting, pricing, risk analysis, and medical research."}},
+{"@type":"Question","name":"What is the difference between linear and logistic regression?","acceptedAnswer":{"@type":"Answer","text":"Linear regression predicts a continuous number. Logistic regression predicts a category or probability."}},
+{"@type":"Question","name":"What is a good R-squared value?","acceptedAnswer":{"@type":"Answer","text":"It depends on the field. Judge it together with error metrics and residual plots."}},
+{"@type":"Question","name":"Can linear regression handle non-linear data?","acceptedAnswer":{"@type":"Answer","text":"Not directly, but transforming variables or adding polynomial terms can help."}},
+{"@type":"Question","name":"Is linear regression machine learning or statistics?","acceptedAnswer":{"@type":"Answer","text":"Both. It is a core statistical method and a common baseline in machine learning."}},
+{"@type":"Question","name":"How much data do I need?","acceptedAnswer":{"@type":"Answer","text":"A common rule of thumb is at least 10 to 20 observations per input, but more is better. Verify against your use case."}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16213a;--muted:#5c6785;--paper:#f3f5fc;--card:#fff;--line:#dde3f3;--blue:#3b5bff;--mint:#12b886;--coral:#ff5d4a;--soft:#eaeefe;--navy:#0e1738;--code:#101a36}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.8 "Newsreader",Georgia,serif}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+h1,h2,h3,.meta,nav,summary,th,.chips{font-family:"Public Sans",system-ui,sans-serif}
+.wrap{max-width:740px;margin:0 auto}
+header.hero{color:#fff;padding:72px 20px 96px;background:radial-gradient(900px 400px at 85% -10%,rgba(59,91,255,.55),transparent 60%),radial-gradient(600px 300px at 0% 100%,rgba(18,184,136,.35),transparent 60%),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px,var(--navy)}
+h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.08;margin:0 0 16px;letter-spacing:-.03em}
+.meta{color:#aeb9e0;font-size:.85rem;margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.chips span{font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.lead{font-size:1.3rem;color:#fff}
+header.hero p{color:#d3dbf6}
+header.hero strong{color:#7df0c8}
+main{padding:0 20px 40px}
+article{margin-top:-56px}
+article>figure:first-child{margin-top:0;box-shadow:0 18px 40px rgba(14,23,56,.18)}
+h2{font-size:1.7rem;margin:56px 0 14px;line-height:1.25;letter-spacing:-.015em;padding-left:16px;border-left:5px solid var(--blue);scroll-margin-top:16px}
+h3{font-size:1.15rem;margin:28px 0 8px;color:var(--blue)}
+p{margin:0 0 16px}
+figure{margin:28px 0}
+figure svg,figure .ph{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+figcaption{font:.85rem "Public Sans",sans-serif;color:var(--muted);margin-top:8px}
+.ph{padding:36px;text-align:center;font:.9rem "Public Sans",sans-serif;color:var(--muted);border-style:dashed!important}
+nav.toc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:28px 0;box-shadow:0 6px 20px rgba(14,23,56,.06)}
+nav.toc strong{display:block;margin-bottom:10px;font-size:1.05rem}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:32px;font-size:.93rem;line-height:1.9}
+nav.toc a{text-decoration:none;color:var(--ink)}nav.toc a:hover{color:var(--blue)}
+nav.toc li::marker{color:var(--blue);font-weight:700}
+@media(max-width:600px){nav.toc ol{columns:1}body{font-size:17px}header.hero{padding:48px 20px 88px}}
+.eq{font:700 1.5rem "Public Sans",sans-serif;background:linear-gradient(135deg,var(--blue),#6a4cff);color:#fff;padding:22px;border-radius:14px;text-align:center;margin:20px 0;box-shadow:0 10px 24px rgba(59,91,255,.3)}
+.callout{border-radius:14px;background:#fff1ef;border:1px solid #ffd2cc;padding:16px 20px;margin:22px 0;font-size:1rem}
+.callout.tip{background:#e7f8f1;border-color:#b6ebd6}
+ul,ol{padding-left:24px;margin:0 0 18px}li{margin-bottom:6px}li::marker{color:var(--blue)}
+main ol:not(.toc ol){list-style:none;padding:0;counter-reset:s}
+main ol:not(.toc ol)>li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px 12px 58px;margin-bottom:10px}
+main ol:not(.toc ol)>li::before{content:counter(s);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:700 .9rem/30px "Public Sans",sans-serif;text-align:center}
+nav.toc ol{list-style:decimal}
+pre{background:var(--code);color:#e4eaff;padding:20px;border-radius:14px;overflow-x:auto;font:.85rem/1.6 ui-monospace,Menlo,Consolas,monospace;border-top:4px solid var(--mint)}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;background:var(--soft);color:#2339c9;padding:2px 6px;border-radius:5px}
+pre code{background:none;padding:0;color:inherit}
+.tw{overflow-x:auto;margin:20px 0;border-radius:14px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(14,23,56,.05)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;min-width:480px}
+th,td{border-bottom:1px solid var(--line);padding:11px 14px;text-align:left;vertical-align:top;background:var(--card)}
+th{background:var(--navy);color:#fff;font-size:.82rem}
+tr:last-child td{border-bottom:0}tr:nth-child(even) td{background:#f8f9fe}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 20px}
+details[open]{border-color:var(--blue);box-shadow:0 6px 18px rgba(59,91,255,.12)}
+summary{cursor:pointer;padding:15px 0;font-weight:700;font-size:1rem}
+details p{font-size:1rem}
+footer{text-align:center;color:#aeb9e0;background:var(--navy);font:.85rem "Public Sans",sans-serif;padding:36px 20px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>What Is Linear Regression? </h1>
+<p class="lead">How does a real estate app guess your home's price in seconds? How does a store predict next month's sales? Often, the answer is <strong>linear regression</strong>, one of the oldest and most useful tools in data analysis.</p>
+<p>The idea is simple: draw the best straight line through your data and use it to predict. In this guide you will learn how it works, how to build and check a model, and which mistakes to avoid.</p>
+</div></header>
+
+<main><article class="wrap">
+
+<!-- IMAGE 1 (hero figure). Alt text is in the SVG title. For a custom image: alt="Scatter plot showing a linear regression line fitted through data points" -->
+<figure>
+<svg viewBox="0 0 600 320" role="img" aria-labelledby="f1t">
+<title id="f1t">Scatter plot showing a linear regression line fitted through data points, with residuals drawn as vertical red lines</title>
+<g stroke="#e3e9f1"><path d="M40 20V280M40 280H570M40 220H570M40 160H570M40 100H570M40 40H570"/></g>
+<g stroke="#d6402f" stroke-width="2"><path d="M80 225V245M130 240V225M180 185V206M230 200V187M290 150V164M340 160V145M400 100V122M450 115V102M510 90V79"/></g>
+<path d="M40 260L560 60" stroke="#2457e6" stroke-width="3"/>
+<g fill="#1b2733"><circle cx="80" cy="225" r="5"/><circle cx="130" cy="240" r="5"/><circle cx="180" cy="185" r="5"/><circle cx="230" cy="200" r="5"/><circle cx="290" cy="150" r="5"/><circle cx="340" cy="160" r="5"/><circle cx="400" cy="100" r="5"/><circle cx="450" cy="115" r="5"/><circle cx="510" cy="90" r="5"/></g>
+<g font-family="Public Sans,sans-serif" font-size="13" fill="#586674"><text x="300" y="305" text-anchor="middle">Study hours (x)</text><text transform="translate(14 150) rotate(-90)" text-anchor="middle">Exam score (y)</text><text x="470" y="170" fill="#2457e6" font-weight="600">best-fit line</text><text x="410" y="215" fill="#d6402f">residual = actual &minus; predicted</text></g>
+</svg>
+<figcaption>Dark dots are data. The blue line is the model. Red segments are residuals, the errors the line tries to keep small.</figcaption>
+</figure>
+
+<nav class="toc" aria-label="Table of contents"><strong>Table of contents</strong>
+<ol>
+<li><a href="#what-is">What is linear regression?</a></li>
+<li><a href="#math">The math behind the line</a></li>
+<li><a href="#types">Types of linear regression</a></li>
+<li><a href="#least-squares">The least squares method</a></li>
+<li><a href="#assumptions">Key assumptions</a></li>
+<li><a href="#steps">How to build a model: 5 steps</a></li>
+<li><a href="#python">Linear regression in Python</a></li>
+<li><a href="#interpret">How to read the results</a></li>
+<li><a href="#metrics">How to judge your model</a></li>
+<li><a href="#features">Preparing your inputs</a></li>
+<li><a href="#uses">Real-world uses</a></li>
+<li><a href="#excel">Try it in Excel or Google Sheets</a></li>
+<li><a href="#limits">Strengths and limits</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#checklist">Pre-launch checklist</a></li>
+<li><a href="#glossary">Quick glossary</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ol></nav>
+
+<h2 id="what-is">What Is Linear Regression?</h2>
+<p>Linear regression is a statistical method that models the relationship between a <strong>target</strong> (what you want to predict) and one or more <strong>inputs</strong> (what you use to predict it).</p>
+<p>The target is the <em>dependent variable</em>. Inputs are called <em>independent variables</em>, <em>features</em>, or <em>predictors</em>.</p>
+<p>Think of a scatter plot of study hours against exam scores. Lay a ruler across the dots so it sits as close to all of them as possible. That ruler is a rough linear regression model.</p>
+
+<h2 id="math">The Math Behind the Line</h2>
+<div class="eq">y = b<sub>0</sub> + b<sub>1</sub>x</div>
+<ul>
+<li><strong>y</strong>: the value you predict (house price)</li>
+<li><strong>x</strong>: the input (house size)</li>
+<li><strong>b<sub>0</sub></strong>: the intercept, the value of y when x is zero</li>
+<li><strong>b<sub>1</sub></strong>: the slope, the change in y for each one-unit rise in x</li>
+</ul>
+<p>If b<sub>1</sub> is 3,000 in a house-price model, each extra square foot adds about 3,000 to the predicted price. That plain meaning is why people like this method.</p>
+
+<h2 id="types">Types of Linear Regression</h2>
+<h3>Simple linear regression</h3>
+<p><strong>Simple linear regression</strong> uses one input to predict one output, such as weight from height.</p>
+<h3>Multiple linear regression</h3>
+<p>Two or more inputs, such as price from size, location, and age: <code>y = b0 + b1x1 + b2x2 + ... + bnxn</code>.</p>
+<h3>Polynomial regression</h3>
+<p>Adds squared or cubed terms to capture curves. It is still "linear" because the model is linear in its coefficients.</p>
+<h3>Regularized versions</h3>
+<ul>
+<li><strong>Ridge:</strong> shrinks coefficients to reduce overfitting</li>
+<li><strong>Lasso:</strong> can push weak coefficients to zero, which removes them</li>
+<li><strong>Elastic Net:</strong> mixes both ideas</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Type</th><th>Inputs</th><th>Best for</th></tr>
+<tr><td>Simple</td><td>1</td><td>Quick trend checks</td></tr>
+<tr><td>Multiple</td><td>2+</td><td>Real-world prediction</td></tr>
+<tr><td>Polynomial</td><td>1+ with powers</td><td>Gently curved patterns</td></tr>
+<tr><td>Ridge / Lasso</td><td>Many</td><td>Correlated or noisy inputs</td></tr>
+</table></div>
+
+<h2 id="least-squares">How It Works: The Least Squares Method</h2>
+<p>How does a computer pick the "best" line? Through the <strong>least squares method</strong>.</p>
+<ol>
+<li>Measure the gap between each actual value and the line's prediction. This is the <em>residual</em>.</li>
+<li>Square every residual so positives and negatives don't cancel.</li>
+<li>Add them up.</li>
+<li>Pick the line with the smallest total.</li>
+</ol>
+<p>Squaring punishes big misses more than small ones, so the line avoids large errors. For simple regression the answer has a closed form: <code>b1 = Σ(x−x̄)(y−ȳ) / Σ(x−x̄)²</code> and <code>b0 = ȳ − b1·x̄</code>.</p>
+<div class="callout tip"><strong>Worked example.</strong> Hours studied: 1, 2, 3, 4, 5. Scores: 52, 58, 65, 70, 78. Means are 3 and 64.6. Slope = 51 / 10 = 5.1. Intercept = 64.6 − 5.1×3 = 49.3. Prediction for 6 hours: 49.3 + 5.1×6 = <strong>79.9</strong>.</div>
+
+<h2 id="assumptions">Key Assumptions to Check</h2>
+<ul>
+<li><strong>Linearity:</strong> the relationship is roughly a straight line</li>
+<li><strong>Independence:</strong> observations don't influence each other</li>
+<li><strong>Constant variance:</strong> errors have a similar spread everywhere (homoscedasticity)</li>
+<li><strong>Normal errors:</strong> residuals are roughly bell-shaped, mainly for tests and confidence intervals</li>
+<li><strong>No severe multicollinearity:</strong> inputs aren't near-copies of each other</li>
+</ul>
+<p>A classic reminder to always plot your data is <em>Anscombe's quartet</em>: four datasets from 1973 with nearly identical statistics but very different shapes. <em>(Verify details before citing.)</em></p>
+<figure>
+<svg viewBox="0 0 640 490" role="img" aria-labelledby="anzt" font-family="Public Sans,system-ui,sans-serif">
+<title id="anzt">Anscombe's quartet showing four datasets with identical statistics but different patterns</title><rect x="10" y="10" width="300" height="215" rx="10" fill="#fff" stroke="#dde3f3"/><text x="26" y="34" font-weight="700" font-size="13" fill="#16213a">Dataset I: roughly linear</text><path d="M54.2 163.1L280.8 76.9" stroke="#3b5bff" stroke-width="2.5"/><circle cx="153.3" cy="125.0" r="4.5" fill="#ff5d4a"/><circle cx="125.0" cy="136.7" r="4.5" fill="#ff5d4a"/><circle cx="195.8" cy="129.9" r="4.5" fill="#ff5d4a"/><circle cx="139.2" cy="116.7" r="4.5" fill="#ff5d4a"/><circle cx="167.5" cy="121.8" r="4.5" fill="#ff5d4a"/><circle cx="210.0" cy="104.3" r="4.5" fill="#ff5d4a"/><circle cx="96.7" cy="133.6" r="4.5" fill="#ff5d4a"/><circle cx="68.3" cy="165.7" r="4.5" fill="#ff5d4a"/><circle cx="181.7" cy="94.8" r="4.5" fill="#ff5d4a"/><circle cx="110.8" cy="159.6" r="4.5" fill="#ff5d4a"/><circle cx="82.5" cy="150.4" r="4.5" fill="#ff5d4a"/><text x="26" y="213" font-size="11" fill="#5c6785">Same line: y = 3.0 + 0.5x</text><rect x="330" y="10" width="300" height="215" rx="10" fill="#fff" stroke="#dde3f3"/><text x="346" y="34" font-weight="700" font-size="13" fill="#16213a">Dataset II: a clear curve</text><path d="M374.2 163.1L600.8 76.9" stroke="#3b5bff" stroke-width="2.5"/><circle cx="473.3" cy="113.1" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="123.9" r="4.5" fill="#ff5d4a"/><circle cx="515.8" cy="117.4" r="4.5" fill="#ff5d4a"/><circle cx="459.2" cy="117.1" r="4.5" fill="#ff5d4a"/><circle cx="487.5" cy="111.8" r="4.5" fill="#ff5d4a"/><circle cx="530.0" cy="124.3" r="4.5" fill="#ff5d4a"/><circle cx="416.7" cy="145.5" r="4.5" fill="#ff5d4a"/><circle cx="388.3" cy="178.2" r="4.5" fill="#ff5d4a"/><circle cx="501.7" cy="113.2" r="4.5" fill="#ff5d4a"/><circle cx="430.8" cy="133.4" r="4.5" fill="#ff5d4a"/><circle cx="402.5" cy="160.5" r="4.5" fill="#ff5d4a"/><text x="346" y="213" font-size="11" fill="#5c6785">Same line: y = 3.0 + 0.5x</text><rect x="10" y="260" width="300" height="215" rx="10" fill="#fff" stroke="#dde3f3"/><text x="26" y="284" font-weight="700" font-size="13" fill="#16213a">Dataset III: one outlier</text><path d="M54.2 413.1L280.8 326.9" stroke="#3b5bff" stroke-width="2.5"/><circle cx="153.3" cy="381.2" r="4.5" fill="#ff5d4a"/><circle cx="125.0" cy="388.6" r="4.5" fill="#ff5d4a"/><circle cx="195.8" cy="324.3" r="4.5" fill="#ff5d4a"/><circle cx="139.2" cy="385.0" r="4.5" fill="#ff5d4a"/><circle cx="167.5" cy="377.4" r="4.5" fill="#ff5d4a"/><circle cx="210.0" cy="366.3" r="4.5" fill="#ff5d4a"/><circle cx="96.7" cy="396.1" r="4.5" fill="#ff5d4a"/><circle cx="68.3" cy="403.5" r="4.5" fill="#ff5d4a"/><circle cx="181.7" cy="373.8" r="4.5" fill="#ff5d4a"/><circle cx="110.8" cy="392.4" r="4.5" fill="#ff5d4a"/><circle cx="82.5" cy="399.8" r="4.5" fill="#ff5d4a"/><text x="26" y="463" font-size="11" fill="#5c6785">Same line: y = 3.0 + 0.5x</text><rect x="330" y="260" width="300" height="215" rx="10" fill="#fff" stroke="#dde3f3"/><text x="346" y="284" font-weight="700" font-size="13" fill="#16213a">Dataset IV: one extreme point</text><path d="M374.2 413.1L600.8 326.9" stroke="#3b5bff" stroke-width="2.5"/><circle cx="445.0" cy="390.7" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="399.5" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="378.5" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="366.3" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="370.3" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="385.7" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="405.0" r="4.5" fill="#ff5d4a"/><circle cx="600.8" cy="326.9" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="401.7" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="376.4" r="4.5" fill="#ff5d4a"/><circle cx="445.0" cy="387.3" r="4.5" fill="#ff5d4a"/><text x="346" y="463" font-size="11" fill="#5c6785">Same line: y = 3.0 + 0.5x</text></svg>
+<figcaption>Anscombe's quartet: four datasets share almost the same mean, variance, correlation and regression line, yet look completely different. Always plot first.</figcaption></figure>
+
+<h2 id="steps">How to Build a Linear Regression Model: 5 Steps</h2>
+<ol>
+<li><strong>Define the question.</strong> What are you predicting, and what decision will it support?</li>
+<li><strong>Collect and clean data.</strong> Fix missing values, remove errors, check units.</li>
+<li><strong>Explore visually.</strong> Use scatter plots and a correlation table. Look for outliers.</li>
+<li><strong>Fit the model.</strong> Use Python, R, or Excel to estimate coefficients.</li>
+<li><strong>Evaluate and improve.</strong> Check metrics, residual plots, and performance on new data.</li>
+</ol>
+<div class="callout tip"><strong>Tip:</strong> split your data into training (often 70&ndash;80%) and test sets. A model that shines on data it has seen can fail on new data.</div>
+
+<h2 id="python">Linear Regression in Python</h2>
+<h3>Quick prediction with scikit-learn</h3>
+<pre><code>import numpy as np
+from sklearn.linear_model import LinearRegression
+
+X = np.array([[800], [1000], [1200], [1500], [1800]])  # sq ft
+y = np.array([150, 190, 225, 280, 330])                # price, thousands
+
+model = LinearRegression().fit(X, y)
+print("Slope:", model.coef_[0])
+print("Intercept:", model.intercept_)
+print("1400 sq ft:", model.predict([[1400]])[0])</code></pre>
+<h3>Train/test split and error metrics</h3>
+<pre><code>from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score, mean_absolute_error, mean_squared_error
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+
+print("R2  :", r2_score(y_test, pred))
+print("MAE :", mean_absolute_error(y_test, pred))
+print("RMSE:", mean_squared_error(y_test, pred) ** 0.5)</code></pre>
+<h3>Full statistical summary with statsmodels</h3>
+<pre><code>import statsmodels.api as sm
+
+X_const = sm.add_constant(X)
+results = sm.OLS(y, X_const).fit()
+print(results.summary())   # coefficients, p-values, confidence intervals</code></pre>
+<p>Five rows are only for demonstration. Real projects need far more data.</p>
+
+<h2>A Personal Touch: Trust the Line, Not Blindly</h2>
+<p>When I first learned regression, I predicted ice cream sales from temperature. It worked, and I felt brilliant. Then I asked for a forecast at 45&deg;C, far outside my data. The model promised astronomical sales. In reality, nobody goes out in that heat.</p>
+<p>The lesson: a regression line is a good guide inside your data's range and an unreliable one outside it.</p>
+
+<h2 id="interpret">How to Read the Results</h2>
+<ul>
+<li><strong>Coefficient:</strong> the expected change in y for a one-unit rise in that input, holding other inputs fixed.</li>
+<li><strong>P-value:</strong> a small value (often below 0.05) suggests the coefficient is unlikely to be zero by chance. It does not show the effect is large or important.</li>
+<li><strong>Confidence interval:</strong> the plausible range for the true coefficient. Wide intervals mean uncertainty.</li>
+<li><strong>Standard error:</strong> how much the estimate would vary across samples.</li>
+</ul>
+
+<h2 id="metrics">How to Judge Your Model</h2>
+<div class="tw"><table>
+<tr><th>Metric</th><th>What it tells you</th><th>Watch out for</th></tr>
+<tr><td>R&sup2;</td><td>Share of variation explained</td><td>Rises when you add inputs, even useless ones</td></tr>
+<tr><td>Adjusted R&sup2;</td><td>R&sup2; penalized for extra inputs</td><td>Better for comparing models</td></tr>
+<tr><td>MAE</td><td>Average error in original units</td><td>Treats all errors equally</td></tr>
+<tr><td>RMSE</td><td>Like MAE, punishes big errors</td><td>Sensitive to outliers</td></tr>
+</table></div>
+<p>Also read <strong>residual plots</strong>. Random scatter around zero is good. Curves or funnel shapes signal a problem.</p>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="rest" font-family="Public Sans,system-ui,sans-serif">
+<title id="rest">Residual plots comparing a healthy random pattern with a curved pattern and a funnel pattern</title><rect x="5" y="5" width="200" height="240" rx="10" fill="#fff" stroke="#dde3f3"/><text x="17" y="27" font-size="12" font-weight="700" fill="#16213a">Healthy: random scatter</text><path d="M19 132.0H193" stroke="#5c6785" stroke-dasharray="4 4"/><circle cx="23.0" cy="135.4" r="3.8" fill="#12b886"/><circle cx="29.4" cy="125.2" r="3.8" fill="#12b886"/><circle cx="35.8" cy="135.0" r="3.8" fill="#12b886"/><circle cx="42.2" cy="136.2" r="3.8" fill="#12b886"/><circle cx="48.6" cy="144.4" r="3.8" fill="#12b886"/><circle cx="55.0" cy="134.8" r="3.8" fill="#12b886"/><circle cx="61.4" cy="117.2" r="3.8" fill="#12b886"/><circle cx="67.8" cy="126.4" r="3.8" fill="#12b886"/><circle cx="74.2" cy="118.2" r="3.8" fill="#12b886"/><circle cx="80.6" cy="128.7" r="3.8" fill="#12b886"/><circle cx="87.0" cy="126.7" r="3.8" fill="#12b886"/><circle cx="93.4" cy="129.5" r="3.8" fill="#12b886"/><circle cx="99.8" cy="154.2" r="3.8" fill="#12b886"/><circle cx="106.2" cy="120.6" r="3.8" fill="#12b886"/><circle cx="112.6" cy="125.3" r="3.8" fill="#12b886"/><circle cx="119.0" cy="125.4" r="3.8" fill="#12b886"/><circle cx="125.4" cy="154.5" r="3.8" fill="#12b886"/><circle cx="131.8" cy="155.2" r="3.8" fill="#12b886"/><circle cx="138.2" cy="143.8" r="3.8" fill="#12b886"/><circle cx="144.6" cy="138.2" r="3.8" fill="#12b886"/><circle cx="151.0" cy="127.9" r="3.8" fill="#12b886"/><circle cx="157.4" cy="132.6" r="3.8" fill="#12b886"/><circle cx="163.8" cy="125.1" r="3.8" fill="#12b886"/><circle cx="170.2" cy="140.5" r="3.8" fill="#12b886"/><circle cx="176.6" cy="127.9" r="3.8" fill="#12b886"/><circle cx="183.0" cy="126.8" r="3.8" fill="#12b886"/><text x="17" y="229" font-size="11" fill="#5c6785">Good. No pattern left.</text><rect x="215" y="5" width="200" height="240" rx="10" fill="#fff" stroke="#dde3f3"/><text x="227" y="27" font-size="12" font-weight="700" fill="#16213a">Curved: model misses a curve</text><path d="M229 132.0H403" stroke="#5c6785" stroke-dasharray="4 4"/><circle cx="233.0" cy="75.7" r="3.8" fill="#ff5d4a"/><circle cx="239.4" cy="78.9" r="3.8" fill="#ff5d4a"/><circle cx="245.8" cy="97.0" r="3.8" fill="#ff5d4a"/><circle cx="252.2" cy="105.8" r="3.8" fill="#ff5d4a"/><circle cx="258.6" cy="124.6" r="3.8" fill="#ff5d4a"/><circle cx="265.0" cy="134.5" r="3.8" fill="#ff5d4a"/><circle cx="271.4" cy="140.8" r="3.8" fill="#ff5d4a"/><circle cx="277.8" cy="146.7" r="3.8" fill="#ff5d4a"/><circle cx="284.2" cy="149.2" r="3.8" fill="#ff5d4a"/><circle cx="290.6" cy="155.6" r="3.8" fill="#ff5d4a"/><circle cx="297.0" cy="162.3" r="3.8" fill="#ff5d4a"/><circle cx="303.4" cy="167.0" r="3.8" fill="#ff5d4a"/><circle cx="309.8" cy="166.1" r="3.8" fill="#ff5d4a"/><circle cx="316.2" cy="158.2" r="3.8" fill="#ff5d4a"/><circle cx="322.6" cy="166.3" r="3.8" fill="#ff5d4a"/><circle cx="329.0" cy="159.2" r="3.8" fill="#ff5d4a"/><circle cx="335.4" cy="154.8" r="3.8" fill="#ff5d4a"/><circle cx="341.8" cy="158.9" r="3.8" fill="#ff5d4a"/><circle cx="348.2" cy="146.0" r="3.8" fill="#ff5d4a"/><circle cx="354.6" cy="133.3" r="3.8" fill="#ff5d4a"/><circle cx="361.0" cy="140.3" r="3.8" fill="#ff5d4a"/><circle cx="367.4" cy="123.2" r="3.8" fill="#ff5d4a"/><circle cx="373.8" cy="111.7" r="3.8" fill="#ff5d4a"/><circle cx="380.2" cy="103.3" r="3.8" fill="#ff5d4a"/><circle cx="386.6" cy="84.5" r="3.8" fill="#ff5d4a"/><circle cx="393.0" cy="73.0" r="3.8" fill="#ff5d4a"/><text x="227" y="229" font-size="11" fill="#5c6785">Try a polynomial or transform.</text><rect x="425" y="5" width="200" height="240" rx="10" fill="#fff" stroke="#dde3f3"/><text x="437" y="27" font-size="12" font-weight="700" fill="#16213a">Funnel: spread grows</text><path d="M439 132.0H613" stroke="#5c6785" stroke-dasharray="4 4"/><circle cx="443.0" cy="136.5" r="3.8" fill="#f59f00"/><circle cx="449.4" cy="128.4" r="3.8" fill="#f59f00"/><circle cx="455.8" cy="128.1" r="3.8" fill="#f59f00"/><circle cx="462.2" cy="125.2" r="3.8" fill="#f59f00"/><circle cx="468.6" cy="119.7" r="3.8" fill="#f59f00"/><circle cx="475.0" cy="128.4" r="3.8" fill="#f59f00"/><circle cx="481.4" cy="130.7" r="3.8" fill="#f59f00"/><circle cx="487.8" cy="148.4" r="3.8" fill="#f59f00"/><circle cx="494.2" cy="123.4" r="3.8" fill="#f59f00"/><circle cx="500.6" cy="141.4" r="3.8" fill="#f59f00"/><circle cx="507.0" cy="139.6" r="3.8" fill="#f59f00"/><circle cx="513.4" cy="154.9" r="3.8" fill="#f59f00"/><circle cx="519.8" cy="150.8" r="3.8" fill="#f59f00"/><circle cx="526.2" cy="143.1" r="3.8" fill="#f59f00"/><circle cx="532.6" cy="103.4" r="3.8" fill="#f59f00"/><circle cx="539.0" cy="179.9" r="3.8" fill="#f59f00"/><circle cx="545.4" cy="168.3" r="3.8" fill="#f59f00"/><circle cx="551.8" cy="125.7" r="3.8" fill="#f59f00"/><circle cx="558.2" cy="92.1" r="3.8" fill="#f59f00"/><circle cx="564.6" cy="115.2" r="3.8" fill="#f59f00"/><circle cx="571.0" cy="189.8" r="3.8" fill="#f59f00"/><circle cx="577.4" cy="197.0" r="3.8" fill="#f59f00"/><circle cx="583.8" cy="120.2" r="3.8" fill="#f59f00"/><circle cx="590.2" cy="157.4" r="3.8" fill="#f59f00"/><circle cx="596.6" cy="172.2" r="3.8" fill="#f59f00"/><circle cx="603.0" cy="95.6" r="3.8" fill="#f59f00"/><text x="437" y="229" font-size="11" fill="#5c6785">Try a log transform.</text></svg>
+<figcaption>Good residuals look like noise around zero (dashed line). Curves or funnels mean the model is missing something.</figcaption></figure>
+
+<h2 id="features">Preparing Your Inputs</h2>
+<ul>
+<li><strong>Scale features</strong> when using Ridge or Lasso so no input dominates by size alone.</li>
+<li><strong>Encode categories</strong> (city, color) with one-hot encoding. Drop one column to avoid duplication.</li>
+<li><strong>Check multicollinearity</strong> with VIF. Values above about 5&ndash;10 are a common warning sign.</li>
+<li><strong>Handle outliers</strong> by investigating first. Remove only if they are errors.</li>
+<li><strong>Transform skewed data</strong> with a log to make relationships straighter.</li>
+<li><strong>Create interaction terms</strong> when one input's effect depends on another.</li>
+</ul>
+
+<h2 id="uses">Real-World Uses</h2>
+<ul>
+<li><strong>Real estate:</strong> price from size, location, and age</li>
+<li><strong>Marketing:</strong> sales from ad spend across channels</li>
+<li><strong>Finance:</strong> asset return versus market return (the beta calculation)</li>
+<li><strong>Healthcare:</strong> blood pressure versus age, weight, and lifestyle</li>
+<li><strong>Operations:</strong> demand forecasting and delivery-time estimates</li>
+<li><strong>Agriculture:</strong> crop yield from rainfall and fertilizer</li>
+</ul>
+
+<h2 id="excel">Try It in Excel or Google Sheets</h2>
+<ol>
+<li>Put x values in column A and y values in column B.</li>
+<li>Use <code>=SLOPE(B2:B20, A2:A20)</code> and <code>=INTERCEPT(B2:B20, A2:A20)</code>.</li>
+<li>Use <code>=RSQ(B2:B20, A2:A20)</code> for R&sup2;.</li>
+<li>Predict with <code>=FORECAST.LINEAR(x, B2:B20, A2:A20)</code> in Excel, or <code>=FORECAST()</code> in Sheets.</li>
+</ol>
+
+<h2 id="limits">Strengths and Limits</h2>
+<div class="tw"><table>
+<tr><th>Strengths</th><th>Limits</th></tr>
+<tr><td>Easy to explain and fast to run</td><td>Assumes straight-line relationships</td></tr>
+<tr><td>Coefficients are interpretable</td><td>Sensitive to outliers</td></tr>
+<tr><td>Strong baseline for comparison</td><td>Struggles with complex interactions</td></tr>
+<tr><td>Works with small datasets</td><td>Cannot prove causation</td></tr>
+</table></div>
+
+<h2 id="mistakes">Common Mistakes to Avoid</h2>
+<ul>
+<li><strong>Confusing correlation with causation.</strong> A link doesn't prove one thing causes another.</li>
+<li><strong>Ignoring outliers.</strong> One extreme point can tilt the line.</li>
+<li><strong>Extrapolating.</strong> See the ice cream story.</li>
+<li><strong>Adding too many inputs.</strong> More can mean overfitting.</li>
+<li><strong>Skipping the test set.</strong> Always check unseen data.</li>
+<li><strong>Trusting R&sup2; alone.</strong> Read the residuals too.</li>
+<li><strong>Leaking data.</strong> Never let test information reach training, including through scaling.</li>
+</ul>
+
+<h2 id="checklist">Pre-Launch Checklist</h2>
+<ul>
+<li>&#9744; Goal and target variable clearly defined</li>
+<li>&#9744; Data cleaned and plotted</li>
+<li>&#9744; Train/test split done before any scaling</li>
+<li>&#9744; Assumptions checked with residual plots</li>
+<li>&#9744; Multicollinearity reviewed</li>
+<li>&#9744; Metrics reported on test data</li>
+<li>&#9744; Predictions limited to the data's range</li>
+<li>&#9744; Results explained in plain language</li>
+</ul>
+
+<h2 id="glossary">Quick Glossary</h2>
+<ul>
+<li><strong>Residual:</strong> actual minus predicted</li>
+<li><strong>Overfitting:</strong> memorizing noise, failing on new data</li>
+<li><strong>Multicollinearity:</strong> inputs that overlap heavily</li>
+<li><strong>Homoscedasticity:</strong> equal error spread</li>
+<li><strong>OLS:</strong> ordinary least squares, the standard fitting method</li>
+<li><strong>Extrapolation:</strong> predicting outside the observed range</li>
+</ul>
+<p><em>Statistics and rules of thumb in this post (such as thresholds for VIF, p-values, and sample size) are general guidance. Verify them for your field before relying on them.</em></p>
+
+<h2 id="faq">Frequently Asked Questions</h2>
+<details><summary>What is linear regression used for?</summary><p>It predicts numbers and explains relationships. Common uses include sales forecasting, pricing, risk analysis, and medical research.</p></details>
+<details><summary>What is the difference between linear and logistic regression?</summary><p>Linear regression predicts a continuous number, like price. Logistic regression predicts a category or probability, like yes or no.</p></details>
+<details><summary>What is a good R-squared value?</summary><p>It depends on the field. Physics often sees values near 1, while social science can find much lower values useful. Judge it with error metrics and residual plots.</p></details>
+<details><summary>Can linear regression handle non-linear data?</summary><p>Not directly. You can transform variables (log, squared terms) or choose another model if the pattern is clearly curved.</p></details>
+<details><summary>Is linear regression machine learning or statistics?</summary><p>Both. Statisticians use it to explain relationships. Machine learning teams use it to predict, often as a baseline.</p></details>
+<details><summary>How much data do I need?</summary><p>A common rule of thumb is 10 to 20 observations per input, but more is better, especially with noisy data.</p></details>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Linear regression fits a straight line to data so you can predict outcomes and understand relationships. The least squares method finds the best line, and a few assumptions keep results trustworthy. Build in clear steps, test on new data, and avoid extrapolation and causation traps. Master this tool and every advanced model gets easier to grasp.</p>
+
+</article></main>
+<footer>&copy; 2026 YOUR SITE. All rights reserved.</footer>
+
+<!--
+SOCIAL SNIPPETS
+Tweet: Linear regression in plain English: draw the best line through your data, then use it to predict. Steps, Python code, and mistakes to avoid. [link] #DataScience #Statistics
+LinkedIn: I wrote a beginner-friendly guide to linear regression: the least squares method, assumptions, Python and Excel examples, metrics, and common mistakes. What is the most interesting thing you've predicted with a regression model? [link]
+Instagram: Data science, simplified. Linear regression = the best straight line through your data. Save this and tag a friend learning analytics! Link in bio. #LinearRegression #DataScience #LearnPython #Statistics
+-->
+</body>
+</html>
